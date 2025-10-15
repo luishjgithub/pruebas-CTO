@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transcriptor Whisper</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1>Transcripción de audio con OpenAI Whisper</h1>
+            <p class="subtitle">Sube un archivo de audio para obtener la transcripción automática con detección de idioma.</p>
+        </header>
+
+        <section class="upload-section">
+            <form id="upload-form" class="upload-form">
+                <label for="audio-file" class="file-label">Selecciona un archivo MP3, WAV, M4A u OGG</label>
+                <input type="file" id="audio-file" name="file" accept=".mp3,.wav,.m4a,.ogg" required />
+                <button type="submit" class="primary-button">Transcribir</button>
+            </form>
+            <p id="status" class="status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="result-section">
+            <div class="result-header">
+                <h2>Texto transcrito</h2>
+                <button id="download-button" class="secondary-button" disabled>Descargar TXT</button>
+            </div>
+            <textarea id="transcription" class="transcription-text" rows="14" placeholder="El resultado de la transcripción aparecerá aquí." readonly></textarea>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Recuerda configurar tu <code>OPENAI_API_KEY</code> antes de transcribir.</p>
+    </footer>
+
+    <script src="/static/app.js" defer></script>
+</body>
+</html>
